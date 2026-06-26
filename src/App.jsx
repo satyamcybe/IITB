@@ -9,6 +9,7 @@ import SocialProof from './components/SocialProof';
 import CTASection from './components/CTASection';
 import Footer from './components/Footer';
 import BackgroundLayout from './components/BackgroundLayout';
+import CustomCursor from './components/CustomCursor';
 
 /**
  * App — Semantic page structure.
@@ -18,6 +19,7 @@ import BackgroundLayout from './components/BackgroundLayout';
 export default function App() {
   return (
     <>
+      <CustomCursor />
       <BackgroundLayout />
       <Header />
       <main>
@@ -34,3 +36,4 @@ export default function App() {
     </>
   );
 }
+

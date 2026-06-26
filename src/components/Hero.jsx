@@ -1,29 +1,36 @@
 import { useState, useEffect, useRef } from 'react';
-import { ArrowTrendingUp, Cog8Tooth, Cube16Solid, ChartPie, ArrowPath } from '../assets/svg/icons';
+import { ArrowTrendingUp, Cog8Tooth, Cube16Solid, ArrowPath } from '../assets/svg/icons';
 import './Hero.css';
 
 export default function Hero() {
   const [metrics, setMetrics] = useState({
-    throughput: 8421,
+    throughput: 8420,
     latency: 14.2,
     activePipelines: 12,
+    cpu: 42,
+    memory: 68,
+    queue: 15,
   });
 
   const [logs, setLogs] = useState([
     'INFO: Initializing Vectra Agent Engine...',
     'SUCCESS: Connected to Snowflake warehouse (db_prod)',
     'INFO: Stream listener active on port 8080',
+    'INFO: Processing batch events #2389...',
   ]);
 
-  // Update metrics dynamically
+  // Update telemetry metrics dynamically
   useEffect(() => {
     const interval = setInterval(() => {
       setMetrics((prev) => ({
         throughput: prev.throughput + Math.floor(Math.random() * 41) - 20,
         latency: parseFloat((prev.latency + (Math.random() * 0.4 - 0.2)).toFixed(1)),
-        activePipelines: Math.random() > 0.85 ? Math.floor(Math.random() * 4) + 10 : prev.activePipelines,
+        activePipelines: Math.random() > 0.85 ? Math.floor(Math.random() * 3) + 11 : prev.activePipelines,
+        cpu: Math.max(15, Math.min(95, prev.cpu + Math.floor(Math.random() * 9) - 4)),
+        memory: Math.max(50, Math.min(90, prev.memory + Math.floor(Math.random() * 3) - 1)),
+        queue: Math.max(5, Math.min(45, prev.queue + Math.floor(Math.random() * 5) - 2)),
       }));
-    }, 1500);
+    }, 1200);
 
     return () => clearInterval(interval);
   }, []);
@@ -37,13 +44,14 @@ export default function Hero() {
       'INFO: Optimizing cache keys for regional routing...',
       'SUCCESS: Dispatched pipeline summary report via webhook',
       'INFO: Syncing schema migrations for BigQuery target...',
+      'SUCCESS: Auto-repaired type discrepancy on field: age',
     ];
 
     const interval = setInterval(() => {
       const randomAction = actions[Math.floor(Math.random() * actions.length)];
       const timestamp = new Date().toLocaleTimeString();
-      setLogs((prev) => [...prev.slice(-4), `[${timestamp}] ${randomAction}`]);
-    }, 3000);
+      setLogs((prev) => [...prev.slice(-3), `[${timestamp}] ${randomAction}`]);
+    }, 2500);
 
     return () => clearInterval(interval);
   }, []);
@@ -61,15 +69,15 @@ export default function Hero() {
 
           {/* Headline */}
           <h1 className="hero__title animate-entry animate-entry-2">
-            Automate Your Data
+            Deploy pipelines in minutes.
             <br />
-            <span className="hero__title-accent">Pipeline with AI</span>
+            <span className="hero__title-accent">Scale without overhead.</span>
           </h1>
 
           {/* Subtitle */}
           <p className="hero__subtitle animate-entry animate-entry-3">
-            Transform raw information into production-ready schemas. Vectra&apos;s 
-            autonomous agents manage ingestion, cleanups, mapping, and routing — with zero maintenance.
+            Process millions of events in real time. Vectra&apos;s intelligent agents 
+            automatically manage schema mappings, validation checks, and target synchronization.
           </p>
 
           {/* CTAs */}
@@ -77,14 +85,14 @@ export default function Hero() {
             <a href="#pricing" className="hero__cta-primary">
               Deploy Instantly
             </a>
-            <a href="#features" className="hero__cta-secondary">
+            <a href="#demo" className="hero__cta-secondary">
               Explore Architecture
             </a>
           </div>
 
           {/* Customer Logos Row */}
           <div className="hero__logos animate-entry animate-entry-5">
-            <p className="hero__logos-title">Trusted by teams at</p>
+            <p className="hero__logos-title">Trusted by engineering teams at</p>
             <div className="hero__logos-row">
               <span className="hero__logo-item">⚡ VERCEL</span>
               <span className="hero__logo-item">▲ LINEAR</span>
@@ -94,7 +102,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Live Animated Dashboard */}
+        {/* Right Column: Live Telemetry Control Plane */}
         <div className="hero__visual animate-fade">
           <div className="dashboard-container">
             {/* Ambient Background Aura */}
@@ -110,7 +118,7 @@ export default function Hero() {
               <div className="dashboard-title">vectra_control_plane</div>
               <div className="dashboard-status">
                 <span className="status-indicator animate-pulse" />
-                <span>ONLINE</span>
+                <span>ACTIVE</span>
               </div>
             </div>
 
@@ -118,34 +126,30 @@ export default function Hero() {
             <div className="dashboard-body">
               {/* Nodes Layout */}
               <div className="dashboard-nodes">
-                {/* Node 1: Ingestion */}
                 <div className="node-card node-ingestion">
                   <div className="node-icon"><ArrowPath size={16} /></div>
                   <div className="node-info">
-                    <h4>Ingestion</h4>
-                    <span className="node-status text-accent">Active</span>
+                    <h4>Kafka Ingest</h4>
+                    <span className="node-status text-accent font-mono">Stream: OK</span>
                   </div>
                 </div>
 
-                {/* Node 2: AI Processor */}
                 <div className="node-card node-ai-processor">
                   <div className="node-icon accent-icon"><Cog8Tooth size={16} /></div>
                   <div className="node-info">
-                    <h4>AI Model</h4>
-                    <span className="node-status font-mono text-dim">gpt-4o</span>
+                    <h4>Agent Model</h4>
+                    <span className="node-status text-dim font-mono">vectra-v2</span>
                   </div>
                 </div>
 
-                {/* Node 3: Target */}
                 <div className="node-card node-target">
                   <div className="node-icon"><Cube16Solid size={16} /></div>
                   <div className="node-info">
-                    <h4>Target</h4>
-                    <span className="node-status text-saffron">Syncing</span>
+                    <h4>Snowflake</h4>
+                    <span className="node-status text-saffron font-mono">Syncd</span>
                   </div>
                 </div>
 
-                {/* Interactive SVG Lines connecting nodes */}
                 <svg className="nodes-connections" xmlns="http://www.w3.org/2000/svg">
                   <path d="M 120 70 L 220 70" className="wire-base" />
                   <path d="M 120 70 L 220 70" className="wire-active" />
@@ -153,35 +157,60 @@ export default function Hero() {
                   <path d="M 330 70 L 430 70" className="wire-base" />
                   <path d="M 330 70 L 430 70" className="wire-active" />
 
-                  {/* Pulsing data packets */}
                   <circle r="4" className="data-packet p1">
-                    <animateMotion dur="2.5s" repeatCount="indefinite" path="M 120 70 L 220 70" />
+                    <animateMotion dur="2s" repeatCount="indefinite" path="M 120 70 L 220 70" />
                   </circle>
                   <circle r="4" className="data-packet p2">
-                    <animateMotion dur="3s" repeatCount="indefinite" path="M 330 70 L 430 70" />
+                    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 330 70 L 430 70" />
                   </circle>
                 </svg>
               </div>
 
-              {/* Dynamic Metrics Row */}
-              <div className="dashboard-grid">
-                <div className="metric-box">
-                  <span className="metric-label">THROUGHPUT</span>
-                  <span className="metric-value font-mono">{metrics.throughput.toLocaleString()}/s</span>
+              {/* Advanced System Core Telemetry */}
+              <div className="dashboard-system-grid">
+                {/* Resource bars */}
+                <div className="system-resource-box">
+                  <div className="resource-bar-row">
+                    <span className="res-label font-mono">CPU</span>
+                    <div className="res-bar-track">
+                      <div className="res-bar-fill accent-fill" style={{ width: `${metrics.cpu}%` }} />
+                    </div>
+                    <span className="res-val font-mono">{metrics.cpu}%</span>
+                  </div>
+                  
+                  <div className="resource-bar-row">
+                    <span className="res-label font-mono">MEM</span>
+                    <div className="res-bar-track">
+                      <div className="res-bar-fill" style={{ width: `${metrics.memory}%` }} />
+                    </div>
+                    <span className="res-val font-mono">{metrics.memory}%</span>
+                  </div>
+
+                  <div className="resource-bar-row">
+                    <span className="res-label font-mono">QUEUE</span>
+                    <div className="res-bar-track">
+                      <div className="res-bar-fill saffron-fill" style={{ width: `${metrics.queue}%` }} />
+                    </div>
+                    <span className="res-val font-mono">{metrics.queue} jobs</span>
+                  </div>
                 </div>
-                <div className="metric-box">
-                  <span className="metric-label">LATENCY</span>
-                  <span className="metric-value font-mono">{metrics.latency}ms</span>
-                </div>
-                <div className="metric-box">
-                  <span className="metric-label">ACTIVE JOBS</span>
-                  <span className="metric-value font-mono">{metrics.activePipelines}</span>
+
+                {/* Metrics Numbers */}
+                <div className="system-numbers-box">
+                  <div className="metric-mini">
+                    <span className="mini-lbl font-mono">THROUGHPUT</span>
+                    <span className="mini-val font-mono text-accent">{metrics.throughput.toLocaleString()}/s</span>
+                  </div>
+                  <div className="metric-mini">
+                    <span className="mini-lbl font-mono">LATENCY</span>
+                    <span className="mini-val font-mono">{metrics.latency}ms</span>
+                  </div>
                 </div>
               </div>
 
-              {/* Live Terminal logs */}
+              {/* Logs output */}
               <div className="dashboard-terminal">
-                <div className="terminal-header">Real-Time Engine Logs</div>
+                <div className="terminal-header font-mono">CLUSTER CONSOLE STREAM</div>
                 <div className="terminal-content font-mono">
                   {logs.map((log, i) => (
                     <div key={i} className="terminal-line">{log}</div>
