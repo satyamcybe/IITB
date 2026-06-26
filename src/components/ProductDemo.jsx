@@ -4,14 +4,27 @@ import './ProductDemo.css';
 export default function ProductDemo() {
   const [isVisible, setIsVisible] = useState(false);
   const [metrics, setMetrics] = useState({
-    ingested: 0,
-    activeAgents: 0,
-    successRate: 98.4,
+    ingested: 1042000,
+    activeAgents: 15,
+    successRate: 99.98,
+    latency: 12,
   });
-  const [logs, setLogs] = useState([]);
+
+  const [logs, setLogs] = useState([
+    '⚡ [Engine] Starting agent pool daemon...',
+    '⚙️  [Transform] Parsing 8,240 records from Kafka stream...',
+    '🔍 [Validate] Checking metadata schema validity... OK',
+  ]);
+
+  const [deployments, setDeployments] = useState([
+    { id: 'dep-98', target: 'Snowflake Target', time: '10s ago', status: 'SUCCESS' },
+    { id: 'dep-97', target: 'BigQuery Data Lake', time: '2m ago', status: 'SUCCESS' },
+    { id: 'dep-96', target: 'S3 Cold Storage', time: '10m ago', status: 'SUCCESS' },
+  ]);
+
   const containerRef = useRef(null);
 
-  // Set up intersection observer to start animations when scrolled into view
+  // Set up intersection observer to trigger scroll animations
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -29,38 +42,20 @@ export default function ProductDemo() {
     return () => observer.disconnect();
   }, []);
 
-  // Animate metrics once visible
+  // Update telemetry metrics once visible
   useEffect(() => {
     if (!isVisible) return;
     
-    // Count up ingested
-    let ingestedVal = 1042000;
-    const ingestedInterval = setInterval(() => {
-      ingestedVal += Math.floor(Math.random() * 1200) + 200;
+    const interval = setInterval(() => {
       setMetrics((prev) => ({
         ...prev,
-        ingested: ingestedVal,
+        ingested: prev.ingested + Math.floor(Math.random() * 1400) + 300,
+        activeAgents: Math.random() > 0.85 ? Math.floor(Math.random() * 4) + 14 : prev.activeAgents,
+        latency: Math.max(8, Math.min(22, prev.latency + (Math.random() * 2 - 1))),
       }));
-    }, 400);
+    }, 800);
 
-    // Count up agents
-    let agentVal = 0;
-    const agentInterval = setInterval(() => {
-      if (agentVal < 42) {
-        agentVal += 1;
-        setMetrics((prev) => ({
-          ...prev,
-          activeAgents: agentVal,
-        }));
-      } else {
-        clearInterval(agentInterval);
-      }
-    }, 40);
-
-    return () => {
-      clearInterval(ingestedInterval);
-      clearInterval(agentInterval);
-    };
+    return () => clearInterval(interval);
   }, [isVisible]);
 
   // Stream logs
@@ -68,24 +63,23 @@ export default function ProductDemo() {
     if (!isVisible) return;
     
     const demoLogs = [
-      '⚡ [Engine] Starting agent pool daemon...',
-      '⚙️  [Transform] Parsing 8,240 records from Kafka stream...',
-      '🔍 [Validate] Checking metadata schema validity... OK',
       '💾 [Warehouse] Buffering writes to Snowflake target (5.2MB)',
-      '🌐 [Deploy] Target warehouse updated successfully.',
-      '🤖 [AI Agent] Automatically repaired broken typecast in field: user_id',
+      '🤖 [AI Agent] Automatically repaired broken typecast in field: age',
       '📊 [Analytics] Latency: 12ms | SLA compliance: 100%',
+      '⚡ [Engine] Re-routing traffic to backup cluster us-west-2',
+      'SUCCESS: Ingested batch 42890 (8,410 events)',
+      'INFO: Triggering schema replication check...',
     ];
 
     let logIdx = 0;
     const logInterval = setInterval(() => {
       if (logIdx < demoLogs.length) {
-        setLogs((prev) => [...prev, demoLogs[logIdx]]);
+        setLogs((prev) => [...prev.slice(-3), demoLogs[logIdx]]);
         logIdx++;
       } else {
-        clearInterval(logInterval);
+        logIdx = 0;
       }
-    }, 800);
+    }, 2000);
 
     return () => clearInterval(logInterval);
   }, [isVisible]);
@@ -94,22 +88,22 @@ export default function ProductDemo() {
     <section className="product-demo-section" id="demo" ref={containerRef} aria-labelledby="demo-heading">
       <div className="container">
         <div className="demo-header">
-          <p className="eyebrow">Interactive Demo</p>
+          <p className="eyebrow">Product Centerpiece</p>
           <h2 id="demo-heading" className="demo-title">Powering production data at scale</h2>
-          <p className="demo-subtitle">See Vectra's background compiler detect schema anomalies and rewrite processing tasks dynamically.</p>
+          <p className="demo-subtitle">See Vectra&apos;s background engine compile schema models and monitor query latencies in real time.</p>
         </div>
 
         <div className={`demo-canvas-wrapper ${isVisible ? 'demo-canvas-wrapper--active' : ''}`}>
           <div className="demo-dashboard">
             {/* Top Navigation */}
             <div className="demo-nav-bar">
-              <span className="demo-nav-btn">vectra-production-cluster</span>
+              <span className="demo-nav-btn font-mono">vectra-production-cluster</span>
               <span className="demo-nav-tag font-mono">us-east-1</span>
             </div>
 
-            {/* Content Split */}
+            {/* Grid Panels Layout */}
             <div className="demo-grid-layout">
-              {/* Left Column: Visual Graph Nodes */}
+              {/* Left Column: Visual Pipeline Topology */}
               <div className="demo-card demo-graph-card">
                 <h3>Autonomous Pipeline Topology</h3>
                 <div className="visual-topology">
@@ -130,17 +124,19 @@ export default function ProductDemo() {
                     Snowflake
                   </div>
                 </div>
+
+                <div className="pipeline-builder-controls">
+                  <span className="builder-status font-mono">FLOW RATE: <span className="text-accent">{(metrics.ingested / 100000).toFixed(1)}k/sec</span></span>
+                </div>
               </div>
 
-              {/* Right Column: Live Telemetry */}
+              {/* Right Column: Live Telemetry Status */}
               <div className="demo-card demo-metrics-card">
-                <h3>Live Telemetry Status</h3>
+                <h3>Live Cluster Telemetry</h3>
                 <div className="demo-stats-grid">
                   <div className="demo-stat-box">
                     <span className="demo-stat-label">TOTAL INGESTED</span>
-                    <span className="demo-stat-val font-mono">
-                      {metrics.ingested > 0 ? metrics.ingested.toLocaleString() : '1,042,000'}
-                    </span>
+                    <span className="demo-stat-val font-mono">{metrics.ingested.toLocaleString()}</span>
                   </div>
                   <div className="demo-stat-box">
                     <span className="demo-stat-label">ACTIVE AGENTS</span>
@@ -151,16 +147,45 @@ export default function ProductDemo() {
                     <span className="demo-stat-val font-mono text-accent">{metrics.successRate}%</span>
                   </div>
                 </div>
+
+                {/* Heatmap visualization for node status */}
+                <div className="telemetry-heatmap">
+                  <span className="heatmap-label font-mono text-dim">REGION NODE LATENCY MATRIX</span>
+                  <div className="heatmap-cells">
+                    <span className="cell active" style={{ opacity: 0.9 }} />
+                    <span className="cell active" style={{ opacity: 0.8 }} />
+                    <span className="cell active" style={{ opacity: 0.95 }} />
+                    <span className="cell warning" style={{ opacity: 0.7 }} />
+                    <span className="cell active" style={{ opacity: 0.9 }} />
+                    <span className="cell active" style={{ opacity: 0.85 }} />
+                    <span className="cell active" style={{ opacity: 0.95 }} />
+                    <span className="cell active" style={{ opacity: 0.9 }} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Deployment Timeline list */}
+              <div className="demo-card demo-deployments-card">
+                <h3>Deployment History</h3>
+                <div className="deployments-list font-mono">
+                  {deployments.map((dep, idx) => (
+                    <div key={idx} className="deployment-row">
+                      <span className="dep-id">{dep.id}</span>
+                      <span className="dep-target">{dep.target}</span>
+                      <span className="dep-time text-dim">{dep.time}</span>
+                      <span className="dep-status success">{dep.status}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
               {/* Bottom Full-Width Column: Live Logs Terminal */}
               <div className="demo-card demo-terminal-card">
-                <h3>System Cluster Console Output</h3>
+                <h3>Console Cluster Output</h3>
                 <div className="demo-terminal font-mono">
                   {logs.map((log, idx) => (
                     <div key={idx} className="demo-terminal-line">{log}</div>
                   ))}
-                  {logs.length === 0 && <div className="demo-terminal-line opacity-50">Awaiting cluster initialization...</div>}
                 </div>
               </div>
             </div>

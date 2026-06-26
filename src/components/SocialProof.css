@@ -4,123 +4,110 @@
   overflow: hidden;
 }
 
-.social-proof__testimonials-section {
-  max-width: 800px;
-  margin: 0 auto 6rem auto;
+.social-proof__header-center {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 4rem auto;
 }
 
-.social-proof__testimonials-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  margin-bottom: var(--space-xl);
-}
-
-.social-proof__title {
+.social-proof__title-center {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 3vw, 2.5rem);
   color: var(--color-text);
   margin-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
 }
 
-.social-proof__nav {
-  display: flex;
-  gap: var(--space-sm);
-}
-
-.social-proof__nav-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 50%;
-  border: 1px solid rgba(241, 246, 244, 0.08);
-  background: rgba(255, 255, 255, 0.02);
+.social-proof__subtitle-center {
+  font-family: var(--font-body);
+  font-size: 1rem;
   color: var(--color-text-dim);
-  transition: all var(--duration-micro) var(--ease-micro);
+  opacity: 0.8;
 }
 
-.social-proof__nav-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(241, 246, 244, 0.2);
-  color: var(--color-text);
-  transform: translateY(-1px);
-}
-
-/* Carousel slide logic */
-.social-proof__carousel {
-  position: relative;
-  width: 100%;
+/* Testimonial Continuous Marquee */
+.reviews-marquee-container {
   overflow: hidden;
-  border-radius: 20px;
-  border: 1px solid rgba(241, 246, 244, 0.06);
-  background: rgba(17, 76, 90, 0.25);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-}
-
-.social-proof__carousel-track {
+  width: 100%;
   display: flex;
-  width: 100%;
-  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  margin-bottom: 5rem;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
 }
 
-.testimonial-slide {
-  min-width: 100%;
-  width: 100%;
-  flex-shrink: 0;
-  padding: var(--space-2xl);
+.reviews-marquee-track {
+  display: flex;
+  gap: var(--space-xl);
+  animation: scroll-reviews 35s linear infinite;
+  width: max-content;
 }
 
-.testimonial-card {
-  position: relative;
+.reviews-marquee-container:hover .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes scroll-reviews {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.review-card {
+  width: 380px;
+  background: rgba(17, 76, 90, 0.15);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(241, 246, 244, 0.05);
+  border-radius: 20px;
+  padding: var(--space-xl);
   display: flex;
   flex-direction: column;
-  gap: var(--space-lg);
+  justify-content: space-between;
+  gap: var(--space-md);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: border-color 0.3s ease;
 }
 
-.testimonial-card__quote-mark {
-  font-family: var(--font-display);
-  font-size: 5rem;
-  line-height: 1;
-  color: var(--color-accent);
-  opacity: 0.15;
-  position: absolute;
-  top: -20px;
-  left: -10px;
-  pointer-events: none;
+.review-card:hover {
+  border-color: rgba(255, 200, 1, 0.2);
 }
 
-.testimonial-card__quote {
-  font-family: var(--font-body);
-  font-size: 1.25rem;
-  line-height: 1.6;
-  color: var(--color-text);
-  z-index: 1;
-  font-style: italic;
-  font-weight: 400;
-}
-
-.testimonial-card__footer {
+.review-card__header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: var(--space-md);
-  border-top: 1px solid rgba(241, 246, 244, 0.06);
-  padding-top: var(--space-md);
 }
 
-.testimonial-card__author {
+.review-card__stars {
+  color: var(--color-accent);
+}
+
+.review-card__metric {
+  font-size: 0.6875rem;
+  color: var(--color-accent-2);
+  background: rgba(255, 153, 50, 0.05);
+  border: 1px solid rgba(255, 153, 50, 0.15);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.review-card__quote {
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-text);
+  font-style: italic;
+}
+
+.review-card__footer {
   display: flex;
   align-items: center;
   gap: var(--space-md);
+  border-top: 1px solid rgba(241, 246, 244, 0.05);
+  padding-top: var(--space-md);
 }
 
-.testimonial-card__avatar {
-  width: 40px;
-  height: 40px;
+.review-card__avatar {
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
   color: var(--color-bg);
@@ -131,50 +118,16 @@
   font-family: var(--font-display);
 }
 
-.testimonial-card__name {
+.review-card__name {
   font-weight: 600;
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   color: var(--color-text);
 }
 
-.testimonial-card__role {
-  font-size: 0.8125rem;
+.review-card__role {
+  font-size: 0.75rem;
   color: var(--color-text-dim);
   opacity: 0.8;
-}
-
-.testimonial-card__company {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--color-accent);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  background: rgba(255, 200, 1, 0.05);
-  border: 1px solid rgba(255, 200, 1, 0.15);
-  padding: 4px 8px;
-  border-radius: 6px;
-}
-
-.social-proof__dots {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  margin-top: var(--space-lg);
-}
-
-.social-proof__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(241, 246, 244, 0.2);
-  transition: all var(--duration-micro) var(--ease-micro);
-  cursor: pointer;
-}
-
-.social-proof__dot--active {
-  background: var(--color-accent);
-  width: 24px;
-  border-radius: 4px;
 }
 
 /* Infinite Marquee */
@@ -208,12 +161,8 @@
 }
 
 @keyframes scroll-marquee {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .marquee-item {
@@ -236,8 +185,4 @@
   opacity: 0.6;
   letter-spacing: 0.05em;
   text-transform: uppercase;
-}
-.marquee-item:hover .marquee-text {
-  opacity: 0.95;
-  color: var(--color-text);
 }

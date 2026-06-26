@@ -92,7 +92,8 @@
 }
 
 @media (min-width: 1024px) {
-  .demo-terminal-card {
+  .demo-terminal-card,
+  .demo-deployments-card {
     grid-column: span 2;
   }
 }
@@ -176,23 +177,23 @@
   100% { left: 100%; }
 }
 
+.pipeline-builder-controls {
+  margin-top: var(--space-md);
+  text-align: center;
+}
+
+.builder-status {
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--color-text-dim);
+}
+
 /* Stats grid */
 .demo-stats-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: var(--space-md);
-}
-
-@media (min-width: 600px) {
-  .demo-stats-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .demo-stats-grid {
-    grid-template-columns: 1fr;
-  }
+  margin-bottom: var(--space-md);
 }
 
 .demo-stat-box {
@@ -220,13 +221,70 @@
   color: var(--color-text);
 }
 
+/* Heatmap Grid */
+.telemetry-heatmap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: var(--space-md);
+}
+
+.heatmap-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.heatmap-cells {
+  display: flex;
+  gap: 4px;
+}
+
+.heatmap-cells .cell {
+  flex-grow: 1;
+  height: 12px;
+  border-radius: 2px;
+  background: #22c55e;
+}
+
+.heatmap-cells .cell.warning {
+  background: var(--color-accent-2);
+}
+
+/* Deployments table list */
+.deployments-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.deployment-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem var(--space-md);
+  background: rgba(23, 43, 54, 0.4);
+  border: 1px solid rgba(241, 246, 244, 0.04);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  align-items: center;
+}
+
+.dep-id {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+.dep-status.success {
+  color: #22c55e;
+  font-weight: 700;
+}
+
 /* Cluster Logs terminal */
 .demo-terminal {
   background: rgba(15, 37, 48, 0.8);
   border: 1px solid rgba(241, 246, 244, 0.05);
   border-radius: 12px;
   padding: var(--space-lg);
-  height: 160px;
+  height: 120px;
   overflow-y: hidden;
   display: flex;
   flex-direction: column;

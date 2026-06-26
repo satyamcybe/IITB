@@ -106,7 +106,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-md);
-  margin-bottom: var(--space-3xl);
+  margin-bottom: var(--space-2xl);
 }
 
 .hero__cta-primary {
@@ -153,6 +153,33 @@
   transform: translateY(-2px);
   background: rgba(241, 246, 244, 0.08);
   border-color: rgba(241, 246, 244, 0.2);
+}
+
+/* Security Badges */
+.hero__security {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-2xl);
+}
+
+.security-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-text-dim);
+  background: rgba(241, 246, 244, 0.02);
+  border: 1px solid rgba(241, 246, 244, 0.08);
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+
+.badge-check {
+  color: var(--color-accent);
 }
 
 /* Brand Trust Row */

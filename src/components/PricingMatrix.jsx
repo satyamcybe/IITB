@@ -8,7 +8,6 @@ import './PricingMatrix.css';
 function ROICalculator() {
   const [events, setEvents] = useState(5000000); // Default 5M events
 
-  // Compute metrics
   const engineerHoursSaved = Math.min(160, Math.floor((events / 1000000) * 8));
   const serverCostSaved = Math.floor((events / 1000000) * 140);
   const monthlySavings = (engineerHoursSaved * 75) + serverCostSaved;
@@ -104,6 +103,50 @@ function FeatureMatrix() {
   );
 }
 
+// FAQ Accordion Component
+function FAQSection() {
+  const [activeIdx, setActiveIdx] = useState(-1);
+
+  const FAQS = [
+    {
+      q: 'What databases does Vectra support?',
+      a: 'Vectra integrates out of the box with over 150 tools, including Snowflake, Google BigQuery, PostgreSQL, and Amazon Redshift.'
+    },
+    {
+      q: 'How does Vectra handle schema changes?',
+      a: "Vectra's intelligent AI agents automatically detect type discrepancies, repair schema drift, and normalize formats without breaking pipelines."
+    },
+    {
+      q: 'Can I migrate from custom python scripts?',
+      a: "Yes, Vectra's agent can parse standard cron scripts or Airflow pipelines and recreate them as managed cloud workflows automatically."
+    }
+  ];
+
+  return (
+    <div className="pricing-faq">
+      <h3>Frequently Asked Questions</h3>
+      <div className="faq-list">
+        {FAQS.map((faq, idx) => {
+          const isOpen = activeIdx === idx;
+          return (
+            <div key={idx} className={`faq-item ${isOpen ? 'faq-item--open' : ''}`}>
+              <button 
+                className="faq-question font-mono"
+                onClick={() => setActiveIdx(isOpen ? -1 : idx)}
+                aria-expanded={isOpen}
+              >
+                <span>{faq.q}</span>
+                <span className="faq-icon">{isOpen ? '−' : '+'}</span>
+              </button>
+              {isOpen && <p className="faq-answer">{faq.a}</p>}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
 export default function PricingMatrix() {
   return (
     <section className="pricing-matrix" id="pricing" aria-labelledby="pricing-heading">
@@ -132,6 +175,20 @@ export default function PricingMatrix() {
 
         {/* Feature Comparison */}
         <FeatureMatrix />
+
+        {/* Trusted Payment Badges */}
+        <div className="pricing-payment-badges">
+          <p className="font-mono text-dim">SECURE TRANSACTION VERIFIED BY</p>
+          <div className="badge-row">
+            <span className="payment-badge">STRIPE SECURE</span>
+            <span className="payment-badge">VISA</span>
+            <span className="payment-badge">MASTERCARD</span>
+            <span className="payment-badge">AMERICAN EXPRESS</span>
+          </div>
+        </div>
+
+        {/* FAQ Accordion */}
+        <FAQSection />
       </div>
     </section>
   );

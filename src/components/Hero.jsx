@@ -1,57 +1,56 @@
-import { useState, useEffect, useRef } from 'react';
-import { ArrowTrendingUp, Cog8Tooth, Cube16Solid, ArrowPath } from '../assets/svg/icons';
+import { useState, useEffect } from 'react';
+import { ArrowPath, Cog8Tooth, Cube16Solid, ChartPie, ArrowTrendingUp } from '../assets/svg/icons';
 import './Hero.css';
 
 export default function Hero() {
   const [metrics, setMetrics] = useState({
     throughput: 8420,
-    latency: 14.2,
-    activePipelines: 12,
-    cpu: 42,
-    memory: 68,
-    queue: 15,
+    latency: 12.4,
+    cpu: 34,
+    mem: 62,
+    queue: 8,
+    deployments: 142,
+    apiCalls: 1042000,
   });
 
   const [logs, setLogs] = useState([
-    'INFO: Initializing Vectra Agent Engine...',
-    'SUCCESS: Connected to Snowflake warehouse (db_prod)',
-    'INFO: Stream listener active on port 8080',
-    'INFO: Processing batch events #2389...',
+    'INFO: Connected to Kafka event broker (us-east)',
+    'SUCCESS: Auto-repaired data type on field: user_id',
+    'INFO: Dispatched batch summary metrics to Datadog',
   ]);
 
   // Update telemetry metrics dynamically
   useEffect(() => {
     const interval = setInterval(() => {
       setMetrics((prev) => ({
-        throughput: prev.throughput + Math.floor(Math.random() * 41) - 20,
-        latency: parseFloat((prev.latency + (Math.random() * 0.4 - 0.2)).toFixed(1)),
-        activePipelines: Math.random() > 0.85 ? Math.floor(Math.random() * 3) + 11 : prev.activePipelines,
-        cpu: Math.max(15, Math.min(95, prev.cpu + Math.floor(Math.random() * 9) - 4)),
-        memory: Math.max(50, Math.min(90, prev.memory + Math.floor(Math.random() * 3) - 1)),
-        queue: Math.max(5, Math.min(45, prev.queue + Math.floor(Math.random() * 5) - 2)),
+        throughput: prev.throughput + Math.floor(Math.random() * 31) - 15,
+        latency: parseFloat((prev.latency + (Math.random() * 0.2 - 0.1)).toFixed(1)),
+        cpu: Math.max(10, Math.min(95, prev.cpu + Math.floor(Math.random() * 7) - 3)),
+        mem: Math.max(50, Math.min(85, prev.mem + Math.floor(Math.random() * 3) - 1)),
+        queue: Math.max(2, Math.min(25, prev.queue + (Math.random() > 0.7 ? (Math.random() > 0.5 ? 1 : -1) : 0))),
+        deployments: prev.deployments + (Math.random() > 0.95 ? 1 : 0),
+        apiCalls: prev.apiCalls + Math.floor(Math.random() * 5) + 1,
       }));
-    }, 1200);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, []);
 
   // Update terminal logs
   useEffect(() => {
-    const actions = [
-      'INFO: Triggering data transformation pipeline #14...',
-      'SUCCESS: Cleaned 12,840 records in 180ms',
-      'WARNING: Elevated latency detected on node_us_east',
-      'INFO: Optimizing cache keys for regional routing...',
-      'SUCCESS: Dispatched pipeline summary report via webhook',
-      'INFO: Syncing schema migrations for BigQuery target...',
-      'SUCCESS: Auto-repaired type discrepancy on field: age',
+    const events = [
+      'INFO: Compiling pipeline graph node_proc_02...',
+      'SUCCESS: Ingested 4,210 events in 42ms',
+      'INFO: Syncing database migration targets...',
+      'SUCCESS: Stream connections verified',
+      'WARNING: Processing delay detected in region us-west',
     ];
 
     const interval = setInterval(() => {
-      const randomAction = actions[Math.floor(Math.random() * actions.length)];
-      const timestamp = new Date().toLocaleTimeString();
-      setLogs((prev) => [...prev.slice(-3), `[${timestamp}] ${randomAction}`]);
-    }, 2500);
+      const randomEvent = events[Math.floor(Math.random() * events.length)];
+      const time = new Date().toLocaleTimeString();
+      setLogs((prev) => [...prev.slice(-2), `[${time}] ${randomEvent}`]);
+    }, 3000);
 
     return () => clearInterval(interval);
   }, []);
@@ -59,7 +58,7 @@ export default function Hero() {
   return (
     <section className="hero" id="hero">
       <div className="container hero__container">
-        {/* Left Column: Copy & CTAs */}
+        {/* Left Column Content */}
         <div className="hero__content">
           {/* Trust Badge */}
           <div className="hero__badge animate-entry animate-entry-1">
@@ -69,25 +68,41 @@ export default function Hero() {
 
           {/* Headline */}
           <h1 className="hero__title animate-entry animate-entry-2">
-            Deploy pipelines in minutes.
+            Process millions of events.
             <br />
             <span className="hero__title-accent">Scale without overhead.</span>
           </h1>
 
           {/* Subtitle */}
           <p className="hero__subtitle animate-entry animate-entry-3">
-            Process millions of events in real time. Vectra&apos;s intelligent agents 
-            automatically manage schema mappings, validation checks, and target synchronization.
+            Deploy pipelines in minutes. Vectra&apos;s autonomous agent engine automates schema mappings,
+            detects drift, and routes raw payloads to your warehouse with zero operations maintenance.
           </p>
 
           {/* CTAs */}
           <div className="hero__ctas animate-entry animate-entry-4">
             <a href="#pricing" className="hero__cta-primary">
-              Deploy Instantly
+              Deploy in 5 Minutes
             </a>
             <a href="#demo" className="hero__cta-secondary">
-              Explore Architecture
+              Request Sandbox Access
             </a>
+          </div>
+
+          {/* Security Badges */}
+          <div className="hero__security animate-entry animate-entry-5">
+            <div className="security-badge">
+              <span className="badge-check">✓</span>
+              <span>SOC2 COMPLIANT</span>
+            </div>
+            <div className="security-badge">
+              <span className="badge-check">✓</span>
+              <span>ISO 27001</span>
+            </div>
+            <div className="security-badge">
+              <span className="badge-check">✓</span>
+              <span>GDPR READY</span>
+            </div>
           </div>
 
           {/* Customer Logos Row */}
@@ -102,13 +117,12 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Right Column: Live Telemetry Control Plane */}
+        {/* Right Column: Realistic SaaS Dashboard Window */}
         <div className="hero__visual animate-fade">
           <div className="dashboard-container">
-            {/* Ambient Background Aura */}
             <div className="dashboard-aurora" />
 
-            {/* Dashboard Header Bar */}
+            {/* Titlebar */}
             <div className="dashboard-header">
               <div className="dashboard-dots">
                 <span className="dot red" />
@@ -118,32 +132,32 @@ export default function Hero() {
               <div className="dashboard-title">vectra_control_plane</div>
               <div className="dashboard-status">
                 <span className="status-indicator animate-pulse" />
-                <span>ACTIVE</span>
+                <span>CLUSTER ONLINE</span>
               </div>
             </div>
 
             {/* Dashboard Workspace */}
             <div className="dashboard-body">
-              {/* Nodes Layout */}
+              {/* Node Pipeline Builder */}
               <div className="dashboard-nodes">
-                <div className="node-card node-ingestion">
-                  <div className="node-icon"><ArrowPath size={16} /></div>
+                <div className="node-card">
+                  <div className="node-icon"><ArrowPath size={14} /></div>
                   <div className="node-info">
                     <h4>Kafka Ingest</h4>
-                    <span className="node-status text-accent font-mono">Stream: OK</span>
+                    <span className="node-status text-accent font-mono">Stream active</span>
                   </div>
                 </div>
 
-                <div className="node-card node-ai-processor">
-                  <div className="node-icon accent-icon"><Cog8Tooth size={16} /></div>
+                <div className="node-card">
+                  <div className="node-icon accent-icon"><Cog8Tooth size={14} /></div>
                   <div className="node-info">
-                    <h4>Agent Model</h4>
-                    <span className="node-status text-dim font-mono">vectra-v2</span>
+                    <h4>Agent Node</h4>
+                    <span className="node-status text-dim font-mono">gpt-4o</span>
                   </div>
                 </div>
 
-                <div className="node-card node-target">
-                  <div className="node-icon"><Cube16Solid size={16} /></div>
+                <div className="node-card">
+                  <div className="node-icon"><Cube16Solid size={14} /></div>
                   <div className="node-info">
                     <h4>Snowflake</h4>
                     <span className="node-status text-saffron font-mono">Syncd</span>
@@ -157,18 +171,17 @@ export default function Hero() {
                   <path d="M 330 70 L 430 70" className="wire-base" />
                   <path d="M 330 70 L 430 70" className="wire-active" />
 
-                  <circle r="4" className="data-packet p1">
-                    <animateMotion dur="2s" repeatCount="indefinite" path="M 120 70 L 220 70" />
+                  <circle r="3.5" className="data-packet p1">
+                    <animateMotion dur="2.2s" repeatCount="indefinite" path="M 120 70 L 220 70" />
                   </circle>
-                  <circle r="4" className="data-packet p2">
-                    <animateMotion dur="2.4s" repeatCount="indefinite" path="M 330 70 L 430 70" />
+                  <circle r="3.5" className="data-packet p2">
+                    <animateMotion dur="2.6s" repeatCount="indefinite" path="M 330 70 L 430 70" />
                   </circle>
                 </svg>
               </div>
 
-              {/* Advanced System Core Telemetry */}
+              {/* Resource Core Analytics */}
               <div className="dashboard-system-grid">
-                {/* Resource bars */}
                 <div className="system-resource-box">
                   <div className="resource-bar-row">
                     <span className="res-label font-mono">CPU</span>
@@ -181,36 +194,35 @@ export default function Hero() {
                   <div className="resource-bar-row">
                     <span className="res-label font-mono">MEM</span>
                     <div className="res-bar-track">
-                      <div className="res-bar-fill" style={{ width: `${metrics.memory}%` }} />
+                      <div className="res-bar-fill" style={{ width: `${metrics.mem}%` }} />
                     </div>
-                    <span className="res-val font-mono">{metrics.memory}%</span>
+                    <span className="res-val font-mono">{metrics.mem}%</span>
                   </div>
 
                   <div className="resource-bar-row">
                     <span className="res-label font-mono">QUEUE</span>
                     <div className="res-bar-track">
-                      <div className="res-bar-fill saffron-fill" style={{ width: `${metrics.queue}%` }} />
+                      <div className="res-bar-fill saffron-fill" style={{ width: `${(metrics.queue / 25) * 100}%` }} />
                     </div>
                     <span className="res-val font-mono">{metrics.queue} jobs</span>
                   </div>
                 </div>
 
-                {/* Metrics Numbers */}
                 <div className="system-numbers-box">
                   <div className="metric-mini">
                     <span className="mini-lbl font-mono">THROUGHPUT</span>
-                    <span className="mini-val font-mono text-accent">{metrics.throughput.toLocaleString()}/s</span>
+                    <span className="mini-val font-mono text-accent">{metrics.throughput}/s</span>
                   </div>
                   <div className="metric-mini">
-                    <span className="mini-lbl font-mono">LATENCY</span>
-                    <span className="mini-val font-mono">{metrics.latency}ms</span>
+                    <span className="mini-lbl font-mono">API REQUESTS</span>
+                    <span className="mini-val font-mono">{metrics.apiCalls.toLocaleString()}</span>
                   </div>
                 </div>
               </div>
 
-              {/* Logs output */}
+              {/* System Console Logs */}
               <div className="dashboard-terminal">
-                <div className="terminal-header font-mono">CLUSTER CONSOLE STREAM</div>
+                <div className="terminal-header font-mono">VECTRA_DAEMON_LOGS</div>
                 <div className="terminal-content font-mono">
                   {logs.map((log, i) => (
                     <div key={i} className="terminal-line">{log}</div>

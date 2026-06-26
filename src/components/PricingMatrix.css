@@ -405,3 +405,88 @@
 .comparison-table tr:hover td {
   background: rgba(255, 255, 255, 0.01);
 }
+
+/* ============================================================
+   PAYMENT BADGES & FAQ STYLES
+   ============================================================ */
+.pricing-payment-badges {
+  text-align: center;
+  margin: 4rem 0;
+}
+
+.pricing-payment-badges p {
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-md);
+}
+
+.badge-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-lg);
+  flex-wrap: wrap;
+}
+
+.payment-badge {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-dim);
+  opacity: 0.4;
+  border: 1px solid rgba(241, 246, 244, 0.08);
+  padding: 4px 12px;
+  border-radius: 6px;
+}
+
+.pricing-faq {
+  max-width: 800px;
+  margin: 5rem auto 0 auto;
+}
+
+.pricing-faq h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--color-text);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.faq-item {
+  border: 1px solid rgba(241, 246, 244, 0.05);
+  background: rgba(17, 76, 90, 0.12);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all var(--duration-micro) var(--ease-micro);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 1.25rem var(--space-xl);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-text);
+}
+
+.faq-icon {
+  font-size: 1.25rem;
+  color: var(--color-accent);
+}
+
+.faq-answer {
+  padding: 0 var(--space-xl) 1.25rem var(--space-xl);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--color-text-dim);
+  opacity: 0.85;
+  line-height: 1.6;
+}
