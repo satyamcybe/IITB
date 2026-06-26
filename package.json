@@ -1,19 +1,21 @@
 {
-  "name": "iitb",
+  "name": "vectra-landing",
+  "private": true,
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Vectra — AI-Driven Data Automation Platform landing page",
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/satyamcybe/IITB.git"
   },
-  "keywords": [],
+  "keywords": ["ai", "data-automation", "landing-page"],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "bugs": {
     "url": "https://github.com/satyamcybe/IITB/issues"
   },

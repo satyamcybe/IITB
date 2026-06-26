@@ -1,0 +1,27 @@
+.feature-showcase {
+  padding: var(--space-4xl) 0;
+  position: relative;
+}
+
+.feature-showcase__header {
+  text-align: center;
+  margin-bottom: var(--space-3xl);
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.feature-showcase__title {
+  margin-top: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.feature-showcase__subtitle {
+  font-size: 1.0625rem;
+  color: var(--color-text-dim);
+  line-height: 1.7;
+}
+
+.feature-showcase__content {
+  max-width: 1100px;
+  margin-inline: auto;
+}

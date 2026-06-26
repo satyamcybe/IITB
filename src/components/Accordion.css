@@ -1,0 +1,104 @@
+.accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.accordion__item {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color var(--duration-micro) var(--ease-micro);
+}
+
+.accordion__item--open {
+  border-color: var(--color-border-accent);
+}
+
+/* Trigger button */
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--space-lg);
+  text-align: left;
+  font-family: var(--font-body);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background var(--duration-micro) var(--ease-micro);
+}
+
+.accordion__trigger:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.accordion__trigger-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.accordion__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 200, 1, 0.1);
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.accordion__item--open .accordion__icon {
+  background: rgba(255, 200, 1, 0.18);
+}
+
+.accordion__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Chevron rotation — CSS transform, 300-400ms structural timing */
+.accordion__chevron {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-dim);
+  transition: transform var(--duration-structural) var(--ease-structural),
+              color var(--duration-micro) var(--ease-micro);
+  flex-shrink: 0;
+}
+
+.accordion__chevron--open {
+  transform: rotate(180deg);
+  color: var(--color-accent);
+}
+
+/* Panel — grid-template-rows animation for smooth height transition */
+.accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--duration-structural) var(--ease-structural);
+}
+
+.accordion__item--open .accordion__panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion__panel-inner {
+  overflow: hidden;
+}
+
+.accordion__description {
+  padding: 0 var(--space-lg) var(--space-lg);
+  padding-left: calc(var(--space-lg) + 2.5rem + var(--space-md)); /* Align with title */
+  font-size: 0.9375rem;
+  color: var(--color-text-dim);
+  line-height: 1.7;
+}
