@@ -1,34 +1,39 @@
 .pricing-matrix {
-  padding: var(--space-4xl) 0;
+  padding: 8rem 0;
   position: relative;
 }
 
 .pricing-matrix__header {
   text-align: center;
-  margin-bottom: var(--space-2xl);
+  margin-bottom: var(--space-3xl);
   max-width: 600px;
   margin-inline: auto;
 }
 
 .pricing-matrix__title {
-  margin-top: var(--space-md);
-  margin-bottom: var(--space-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-text);
+  margin-top: var(--space-xs);
+  margin-bottom: var(--space-sm);
 }
 
 .pricing-matrix__subtitle {
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   color: var(--color-text-dim);
   line-height: 1.7;
+  opacity: 0.85;
 }
 
 /* Grid */
 .pricing-matrix__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-lg);
+  gap: var(--space-xl);
   max-width: 1100px;
   margin-inline: auto;
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (max-width: 1023px) {
@@ -47,30 +52,34 @@
 /* Card */
 .pricing-card {
   position: relative;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xl);
+  background: rgba(17, 76, 90, 0.15); /* Layered surface */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(241, 246, 244, 0.06);
+  border-radius: 24px;
   padding: var(--space-2xl);
   display: flex;
   flex-direction: column;
   transition: border-color var(--duration-micro) var(--ease-micro),
               transform var(--duration-micro) var(--ease-micro),
               box-shadow var(--duration-micro) var(--ease-micro);
+  overflow: hidden;
 }
 
 .pricing-card:hover {
-  border-color: var(--color-border-accent);
+  border-color: rgba(255, 200, 1, 0.2);
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4),
+              0 0 20px rgba(255, 200, 1, 0.03);
 }
 
 /* Popular card */
 .pricing-card--popular {
-  border-color: var(--color-accent-2);
+  border-color: rgba(255, 200, 1, 0.3);
   background: linear-gradient(
     180deg,
-    rgba(255, 153, 50, 0.06) 0%,
-    var(--color-surface) 30%
+    rgba(255, 153, 50, 0.1) 0%,
+    rgba(17, 76, 90, 0.2) 100%
   );
   transform: scale(1.03);
 }
@@ -78,21 +87,24 @@
 .pricing-card--popular:hover {
   transform: scale(1.03) translateY(-4px);
   border-color: var(--color-accent);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45),
+              0 0 30px rgba(255, 200, 1, 0.1);
 }
 
 .pricing-card__badge {
   position: absolute;
-  top: -12px;
-  left: 50%;
-  transform: translateX(-50%);
-  padding: 4px 16px;
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 0.75rem;
+  top: 16px;
+  right: 24px;
+  padding: 4px 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.6875rem;
   color: var(--color-bg);
   background: linear-gradient(135deg, var(--color-accent-2), var(--color-accent));
-  border-radius: 999px;
+  border-radius: 20px;
   white-space: nowrap;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 /* Header */
@@ -101,33 +113,35 @@
 }
 
 .pricing-card__name {
-  font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  margin-bottom: var(--space-sm);
+  margin-bottom: var(--space-xs);
+  color: var(--color-text);
+  letter-spacing: -0.01em;
 }
 
 .pricing-card__description {
   font-size: 0.875rem;
   color: var(--color-text-dim);
-  line-height: 1.6;
+  line-height: 1.5;
+  opacity: 0.8;
 }
 
 /* Price display */
 .pricing-card__price {
   margin-bottom: var(--space-xl);
   padding-bottom: var(--space-xl);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 1px solid rgba(241, 246, 244, 0.05);
 }
 
 .price-display {
   display: flex;
   align-items: baseline;
-  gap: var(--space-sm);
+  gap: var(--space-xs);
 }
 
 .price-display__amount {
-  font-size: 2.5rem;
+  font-size: 2.75rem;
   font-weight: 700;
   color: var(--color-text);
   line-height: 1;
@@ -136,6 +150,7 @@
 .price-display__billed {
   font-size: 0.875rem;
   color: var(--color-text-dim);
+  opacity: 0.7;
 }
 
 /* Features list */
@@ -150,47 +165,65 @@
 
 .pricing-card__feature {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--space-sm);
   font-size: 0.9375rem;
   color: var(--color-text-dim);
 }
 
-.pricing-card__feature svg {
+.pricing-card__check-icon {
   color: var(--color-accent);
+  filter: drop-shadow(0 0 4px rgba(255, 200, 1, 0.4));
+  flex-shrink: 0;
 }
 
 /* CTA */
 .pricing-card__cta {
   display: block;
-  padding: 0.875rem;
+  padding: 0.9rem;
   text-align: center;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.9375rem;
-  border-radius: var(--radius-md);
+  border-radius: 30px;
   text-decoration: none;
   transition: all var(--duration-micro) var(--ease-micro);
   color: var(--color-text);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--color-border);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(241, 246, 244, 0.08);
 }
 
 .pricing-card__cta:hover {
-  color: var(--color-accent);
-  border-color: var(--color-accent);
+  color: var(--color-text);
+  border-color: rgba(255, 200, 1, 0.3);
   background: rgba(255, 200, 1, 0.05);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .pricing-card__cta--primary {
   color: var(--color-bg);
   background: linear-gradient(135deg, var(--color-accent), var(--color-accent-2));
   border: none;
+  box-shadow: 0 4px 15px rgba(255, 200, 1, 0.2);
 }
 
 .pricing-card__cta--primary:hover {
   color: var(--color-bg);
-  box-shadow: 0 4px 20px rgba(255, 200, 1, 0.35);
+  box-shadow: 0 8px 25px rgba(255, 200, 1, 0.45);
   transform: translateY(-2px);
+}
+
+/* Card Glow Spotlight */
+.pricing-card__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(255, 200, 1, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--duration-micro) var(--ease-micro);
+  z-index: 0;
+}
+
+.pricing-card:hover .pricing-card__glow {
+  opacity: 1;
 }

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Search, XMark } from '../assets/svg/icons';
 import './Header.css';
 
@@ -10,9 +10,22 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 20) {
+        setScrolled(true);
+      } else {
+        setScrolled(false);
+      }
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <header className="header" role="banner">
+    <header className={`header ${scrolled ? 'header--scrolled' : ''}`} role="banner">
       <div className="container header__inner">
         {/* Logo / Brand */}
         <a href="/" className="header__logo" aria-label="Vectra home">
@@ -98,3 +111,4 @@ export default function Header() {
     </header>
   );
 }
+

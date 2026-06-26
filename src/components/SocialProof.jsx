@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { ChevronLeft, ChevronRight, ArrowTrendingUp } from '../assets/svg/icons';
 import './SocialProof.css';
 
@@ -37,70 +37,60 @@ const TESTIMONIALS = [
   },
 ];
 
-const LOGOS = ['TechFlow', 'QuantumScale', 'NeuralOps', 'Horizon', 'DataVault', 'CloudPeak'];
-
-const STATS = [
-  { number: '99.9%', label: 'Uptime Guarantee', icon: true },
-  { number: '85%', label: 'Faster Processing' },
-  { number: '10M+', label: 'Events per Day' },
-  { number: '500+', label: 'Enterprise Clients' },
-];
+const LOGOS = ['TechFlow', 'QuantumScale', 'NeuralOps', 'Horizon', 'DataVault', 'CloudPeak', 'VectraScale', 'CoreData', 'DeltaPulse'];
 
 export default function SocialProof() {
   const [currentSlide, setCurrentSlide] = useState(0);
-  const visibleCount = 2;
-
-  const maxSlide = Math.max(0, TESTIMONIALS.length - visibleCount);
+  const autoPlayRef = useRef(null);
 
   const handlePrev = () => {
-    setCurrentSlide(prev => Math.max(0, prev - 1));
+    setCurrentSlide((prev) => (prev === 0 ? TESTIMONIALS.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
-    setCurrentSlide(prev => Math.min(maxSlide, prev + 1));
+    setCurrentSlide((prev) => (prev === TESTIMONIALS.length - 1 ? 0 : prev + 1));
   };
+
+  // Autoplay functionality
+  useEffect(() => {
+    autoPlayRef.current = handleNext;
+  });
+
+  useEffect(() => {
+    const play = () => {
+      autoPlayRef.current();
+    };
+    const interval = setInterval(play, 5000);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <section className="social-proof" id="about" aria-labelledby="social-proof-heading">
       <div className="container">
-        {/* Stats row */}
-        <div className="social-proof__stats">
-          {STATS.map((stat, i) => (
-            <div key={i} className="social-proof__stat">
-              <span className="stat-number social-proof__stat-number">
-                {stat.icon && <ArrowTrendingUp size={20} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '0.25rem' }} />}
-                {stat.number}
-              </span>
-              <span className="social-proof__stat-label">{stat.label}</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Testimonials */}
+        
+        {/* Testimonials Block */}
         <div className="social-proof__testimonials-section">
           <div className="social-proof__testimonials-header">
             <div>
-              <p className="eyebrow">Testimonials</p>
+              <p className="eyebrow">User Testimonials</p>
               <h2 id="social-proof-heading" className="social-proof__title">
-                Trusted by industry leaders
+                Trusted by industry innovators
               </h2>
             </div>
             <div className="social-proof__nav">
               <button
                 className="social-proof__nav-btn"
                 onClick={handlePrev}
-                disabled={currentSlide === 0}
-                aria-label="Previous testimonials"
+                aria-label="Previous testimonial"
               >
-                <ChevronLeft size={20} />
+                <ChevronLeft size={18} />
               </button>
               <button
                 className="social-proof__nav-btn"
                 onClick={handleNext}
-                disabled={currentSlide >= maxSlide}
-                aria-label="Next testimonials"
+                aria-label="Next testimonial"
               >
-                <ChevronRight size={20} />
+                <ChevronRight size={18} />
               </button>
             </div>
           </div>
@@ -109,42 +99,67 @@ export default function SocialProof() {
             <div
               className="social-proof__carousel-track"
               style={{
-                transform: `translateX(-${currentSlide * (100 / visibleCount)}%)`,
+                transform: `translateX(-${currentSlide * 100}%)`,
               }}
             >
-              {TESTIMONIALS.map(testimonial => (
-                <article key={testimonial.id} className="testimonial-card">
-                  <div className="testimonial-card__rating" aria-label={`${testimonial.rating} out of 5 stars`}>
-                    {Array.from({ length: testimonial.rating }, (_, i) => (
-                      <span key={i} className="testimonial-card__star" aria-hidden="true">★</span>
-                    ))}
-                  </div>
-                  <blockquote className="testimonial-card__quote">
-                    &ldquo;{testimonial.quote}&rdquo;
-                  </blockquote>
-                  <div className="testimonial-card__author">
-                    <div className="testimonial-card__avatar" aria-hidden="true">
-                      {testimonial.author.charAt(0)}
+              {TESTIMONIALS.map((testimonial) => (
+                <div key={testimonial.id} className="testimonial-slide">
+                  <article className="testimonial-card">
+                    <div className="testimonial-card__quote-mark">“</div>
+                    
+                    <blockquote className="testimonial-card__quote">
+                      {testimonial.quote}
+                    </blockquote>
+                    
+                    <div className="testimonial-card__footer">
+                      <div className="testimonial-card__author">
+                        <div className="testimonial-card__avatar">
+                          {testimonial.author.charAt(0)}
+                        </div>
+                        <div>
+                          <p className="testimonial-card__name">{testimonial.author}</p>
+                          <p className="testimonial-card__role">{testimonial.role}</p>
+                        </div>
+                      </div>
+                      <div className="testimonial-card__company font-mono">
+                        {testimonial.company}
+                      </div>
                     </div>
-                    <div>
-                      <p className="testimonial-card__name">{testimonial.author}</p>
-                      <p className="testimonial-card__role">{testimonial.role}, {testimonial.company}</p>
-                    </div>
-                  </div>
-                </article>
+                  </article>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Dots Indicator */}
+          <div className="social-proof__dots">
+            {TESTIMONIALS.map((_, index) => (
+              <button
+                key={index}
+                className={`social-proof__dot ${currentSlide === index ? 'social-proof__dot--active' : ''}`}
+                onClick={() => setCurrentSlide(index)}
+                aria-label={`Go to slide ${index + 1}`}
+              />
+            ))}
+          </div>
+        </div>
+
+        {/* Brand Infinite Marquee */}
+        <div className="social-proof__marquee-section">
+          <p className="marquee-title font-mono">INTEGRATED TARGETS & SPONSORS</p>
+          <div className="marquee-wrapper">
+            <div className="marquee-track">
+              {/* First list */}
+              {LOGOS.concat(LOGOS).map((logo, index) => (
+                <div key={index} className="marquee-item">
+                  <span className="marquee-icon">⬡</span>
+                  <span className="marquee-text">{logo}</span>
+                </div>
               ))}
             </div>
           </div>
         </div>
 
-        {/* Logo bar */}
-        <div className="social-proof__logos" aria-label="Trusted by these companies">
-          {LOGOS.map((logo, i) => (
-            <div key={i} className="social-proof__logo">
-              <span className="social-proof__logo-text">{logo}</span>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

@@ -1,9 +1,14 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
+import Timeline from './components/Timeline';
 import FeatureShowcase from './components/FeatureShowcase';
+import ProductDemo from './components/ProductDemo';
 import PricingMatrix from './components/PricingMatrix';
+import Metrics from './components/Metrics';
 import SocialProof from './components/SocialProof';
+import CTASection from './components/CTASection';
 import Footer from './components/Footer';
+import BackgroundLayout from './components/BackgroundLayout';
 
 /**
  * App — Semantic page structure.
@@ -13,12 +18,17 @@ import Footer from './components/Footer';
 export default function App() {
   return (
     <>
+      <BackgroundLayout />
       <Header />
       <main>
         <Hero />
+        <Timeline />
         <FeatureShowcase />
+        <ProductDemo />
         <PricingMatrix />
+        <Metrics />
         <SocialProof />
+        <CTASection />
       </main>
       <Footer />
     </>

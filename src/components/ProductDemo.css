@@ -1,0 +1,255 @@
+.product-demo-section {
+  padding: 8rem 0;
+  position: relative;
+}
+
+.demo-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 5rem auto;
+}
+
+.demo-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  color: var(--color-text);
+  margin-top: var(--space-xs);
+}
+
+.demo-subtitle {
+  font-family: var(--font-body);
+  color: var(--color-text-dim);
+  opacity: 0.8;
+}
+
+.demo-canvas-wrapper {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.demo-canvas-wrapper--active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.demo-dashboard {
+  background: rgba(15, 37, 48, 0.5);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(241, 246, 244, 0.08);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+
+/* Nav bar */
+.demo-nav-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem var(--space-xl);
+  background: rgba(23, 43, 54, 0.5);
+  border-bottom: 1px solid rgba(241, 246, 244, 0.06);
+}
+
+.demo-nav-btn {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.demo-nav-tag {
+  font-size: 0.75rem;
+  color: var(--color-accent);
+  border: 1px solid rgba(255, 200, 1, 0.2);
+  background: rgba(255, 200, 1, 0.05);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+/* Layout Split */
+.demo-grid-layout {
+  padding: var(--space-xl);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .demo-grid-layout {
+    grid-template-columns: 1.2fr 1fr;
+  }
+}
+
+.demo-card {
+  background: rgba(23, 43, 54, 0.3);
+  border: 1px solid rgba(241, 246, 244, 0.05);
+  border-radius: 16px;
+  padding: var(--space-xl);
+}
+
+@media (min-width: 1024px) {
+  .demo-terminal-card {
+    grid-column: span 2;
+  }
+}
+
+.demo-card h3 {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--color-text-dim);
+  opacity: 0.6;
+  letter-spacing: 0.1em;
+  margin-bottom: var(--space-lg);
+}
+
+/* Topology card */
+.visual-topology {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  height: 90px;
+}
+
+.topo-node {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  background: rgba(17, 76, 90, 0.6);
+  border: 1px solid rgba(241, 246, 244, 0.08);
+  border-radius: 8px;
+  position: relative;
+}
+
+.topo-pulse {
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border-radius: 10px;
+  border: 1.5px solid var(--color-accent);
+  opacity: 0;
+  animation: pulse-border 2s infinite ease-in-out;
+}
+
+@keyframes pulse-border {
+  0% { transform: scale(1); opacity: 0; }
+  50% { opacity: 0.6; }
+  100% { transform: scale(1.1); opacity: 0; }
+}
+
+.topo-wire {
+  position: relative;
+  flex-grow: 1;
+  height: 2px;
+  background: rgba(241, 246, 244, 0.08);
+  margin: 0 10px;
+}
+
+.topo-packet {
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  box-shadow: 0 0 10px var(--color-accent);
+  animation: topo-flow 2.5s infinite linear;
+}
+
+.topo-packet.delayed {
+  animation-delay: 1.25s;
+  background: var(--color-accent-2);
+  box-shadow: 0 0 10px var(--color-accent-2);
+}
+
+@keyframes topo-flow {
+  0% { left: 0%; }
+  100% { left: 100%; }
+}
+
+/* Stats grid */
+.demo-stats-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 600px) {
+  .demo-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .demo-stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.demo-stat-box {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-md);
+  background: rgba(23, 43, 54, 0.4);
+  border: 1px solid rgba(241, 246, 244, 0.05);
+  border-radius: 12px;
+}
+
+.demo-stat-label {
+  font-family: var(--font-display);
+  font-size: 0.625rem;
+  color: var(--color-text-dim);
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+  margin-bottom: var(--space-xs);
+}
+
+.demo-stat-val {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* Cluster Logs terminal */
+.demo-terminal {
+  background: rgba(15, 37, 48, 0.8);
+  border: 1px solid rgba(241, 246, 244, 0.05);
+  border-radius: 12px;
+  padding: var(--space-lg);
+  height: 160px;
+  overflow-y: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.demo-terminal-line {
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  opacity: 0.85;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  animation: terminal-log-up 0.3s ease-out forwards;
+}
+
+@keyframes terminal-log-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 0.85;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,52 @@
+.bg-layout-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--color-bg); /* Oceanic Noir */
+}
+
+/* Layer 1: Dark Teal Gradient Backing */
+.bg-layout-gradient {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 0%,
+    rgba(17, 76, 90, 0.4) 0%, /* Nocturnal Expedition */
+    rgba(23, 43, 54, 1) 80% /* Oceanic Noir */
+  );
+}
+
+/* Layers 2, 3, 6: Canvas containing amber glow, cyan particles, mouse spotlight */
+.bg-layout-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+
+/* Layer 4: Subtle Grid Overlay */
+.bg-layout-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(241, 246, 244, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(241, 246, 244, 0.05) 1px, transparent 1px);
+  mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+  -webkit-mask-image: radial-gradient(circle at 50% 30%, black 30%, transparent 80%);
+}
+
+/* Layer 5: Noise texture */
+.bg-layout-noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
