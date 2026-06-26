@@ -1,0 +1,67 @@
+/* ============================================================
+   VECTRA DESIGN TOKENS
+   Exact colors from asset_package.zip (colorPallet.pdf)
+   ============================================================ */
+
+:root {
+  /* ── Color Palette (verbatim from asset pack) ── */
+  --color-bg: #172B36;            /* Oceanic Noir — primary background */
+  --color-surface: #114C5A;       /* Nocturnal Expedition — card/surface bg */
+  --color-surface-alt: #0F2530;   /* Derived darker variant for layered cards */
+  --color-surface-hover: #1a5d6d; /* Surface hover state */
+  --color-text: #F1F6F4;          /* Arctic Powder — primary text */
+  --color-text-dim: #D9E8E2;      /* Mystic Mint — secondary/dimmed text */
+  --color-accent: #FFC801;        /* Forsythia — primary accent/CTAs */
+  --color-accent-2: #FF9932;      /* Deep Saffron — secondary accent */
+  --color-accent-hover: #e6b401;  /* Forsythia darkened for hover */
+  --color-border: rgba(241, 246, 244, 0.1); /* Subtle border from Arctic Powder */
+  --color-border-accent: rgba(255, 200, 1, 0.3); /* Accent border glow */
+
+  /* ── Typography ── */
+  --font-display: 'JetBrains Mono', monospace;  /* Headings, titles, data readouts */
+  --font-body: 'Inter', sans-serif;             /* Body text, UI elements */
+
+  /* ── Motion Timing (per spec: micro 150-200ms, structural 300-400ms) ── */
+  --duration-micro: 175ms;
+  --duration-structural: 350ms;
+  --ease-micro: ease-out;
+  --ease-structural: ease-in-out;
+
+  /* ── Spacing Scale ── */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-4xl: 6rem;
+
+  /* ── Border Radius ── */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* ── Breakpoints (reference) ── */
+  --bp-mobile: 768px;
+  --bp-tablet: 1024px;
+  --bp-desktop: 1280px;
+}
+
+/* ── Respect prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-micro: 0ms;
+    --duration-structural: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
